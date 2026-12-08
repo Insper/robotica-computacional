@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+      
+        <title>Enunciado - Robótica Computacional - Insper</title>
+      
+    
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Fira+Sans+Extra+Condensed:700|Oxygen+Mono|Source+Sans+Pro:700|Source+Serif+Pro&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/main.css">
+    <script>
+      // SETUP GLOBAL CONSTANTS
+      var base_url = '../../..';
+      
+      var telemetryEnabled = false;
+      var backendUrl = "";
+      var courseSlug = "";
+      
+      
+      var dashboardEnabled = false;
+      var tagTree = {};
+      
+
+      // SETUP PLUGIN
+      window.initialized = false;
+      if (!window.initializers) window.initializers = [];
+      window.registerInitializer = (initialize) => {
+        if (window.initialized) initialize();
+        else window.initializers.push(initialize);
+      };
+    </script>
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+          processEscapes: true
+        }
+      });
+    </script>
+    <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script src="https://unpkg.com/hyperscript.org"></script>
+    <script src="https://unpkg.com/htmx.org@1.8.4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="../../../assets/js/main.js"></script>
+    
+    <link rel="stylesheet" href="../../../equipe.css"><link rel="stylesheet" href="../../../css/ansi-colours.css"><link rel="stylesheet" href="../../../css/jupyter-cells.css"><link rel="stylesheet" href="../../../css/pandas-dataframe.css">
+  </head>
+  <body>
+    <div class="ah-main-container">
+      <header class="ah-header">
+        <button class="ah-menu-btn ah-button ah-button--borderless"
+                aria-label="toggle menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+  <!--! Font Awesome Pro 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. -->
+  <path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/>
+</svg>
+        </button>
+        <a href="../../.."
+           title="Robótica Computacional - Insper"
+           class="ah-logo"
+           aria-label="Robótica Computacional - Insper">
+          Robótica Computacional - Insper
+        </a>
+        <div class="ah-header--right">
+          
+          
+          
+          <button id="resetHandoutButton">
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-trash3" viewBox="0 0 16 16">
+  <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5ZM11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H2.506a.58.58 0 0 0-.01 0H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1h-.995a.59.59 0 0 0-.01 0H11Zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5h9.916Zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47ZM8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5Z"/>
+</svg></span>
+          </button>
+          
+
+          
+        </div>
+      </header>
+      <nav class="ah-navigation preload">
+        <div class="ah-nav-container">
+          <button class="ah-menu-btn ah-button ah-button--borderless close-menu"
+                  aria-label="close menu">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512">
+  <!--! Font Awesome Pro 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. -->
+  <path d="M310.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L160 210.7 54.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L114.7 256 9.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 301.3 265.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L205.3 256 310.6 150.6z"/>
+</svg>
+          </button>
+          <ul class="ah-nav-body">
+            
+              
+  
+    <li>
+      <a href="../../..">Home</a>
+    </li>
+  
+
+            
+              
+  
+    <li>
+      <a href="../../../criterios/">Critérios de Aprovação</a>
+    </li>
+  
+
+            
+              
+  
+    <li>
+      <a href="../../../aps/">Sobre as APS</a>
+    </li>
+  
+
+            
+              
+  
+    <li>
+      <a href="../../../screen_record/">Como Gravar a Tela no Linux</a>
+    </li>
+  
+
+            
+              
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Unidade 1</span>
+    <ul>
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Capítulo 1 - Introdução ao Curso</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/01-intro/">Index</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/01-intro/atividades/atividade-dia1/">Atividade Dia 1</a>
+    </li>
+  
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Atividades</span>
+    <ul>
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">1 - Infra</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/01-intro/atividades/guias-infra/">Começe Aqui!</a>
+    </li>
+  
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">1.1 - Linux</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/01-intro/atividades/guias-infra/ssd-linux/">Início</a>
+    </li>
+  
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Primeiro boot com SSD</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/01-intro/atividades/guias-infra/ssd-linux/recebi-meu-ssd/">Primeiro Boot</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/01-intro/atividades/guias-infra/ssd-linux/recebi-meu-ssd/windows/">Primeiro Boot - Windows</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/01-intro/atividades/guias-infra/ssd-linux/recebi-meu-ssd/mac-os/">Primeiro Boot - MAC</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/01-intro/atividades/guias-infra/ssd-linux/primeiros-passos/">Meu SSD subiu, e agora?</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/01-intro/atividades/guias-infra/ssd-linux/guia-linux/">Guia básico de Linux</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/01-intro/atividades/guias-infra/ssd-linux/git-e-github/">Configure o seu Git</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/01-intro/atividades/guias-infra/robo-simulado/">1.2 - Robô Simulado</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/01-intro/atividades/guias-infra/turtlebot3/">1.3 - Robô TurtleBot3</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">2 - Revisão Python</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/01-intro/atividades/21-classes/">2.1 - Introdução à Classes no Python</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/01-intro/atividades/22-funcoes/">2.2 - Dicionario e Funções</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">APS 1</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/01-intro/aps/enunciado/">Enunciado</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/01-intro/atividades/guias-infra/checagem/">Checagem da Infra</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Capítulo 2 - Introdução à ROS 2</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/02-intro-ros/">Index</a>
+    </li>
+  
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Atividades</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/02-intro-ros/atividades/1-package/">1 - Pacotes e Comandos</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/02-intro-ros/atividades/2-topicos/">2 - Topicos na ROS</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/02-intro-ros/atividades/3-creating-package/">3 - Criando um Pacote</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/02-intro-ros/atividades/4-pub-sub/">4 - Publisher e Subscriber na ROS</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/02-intro-ros/atividades/5-rosbag/">5 - Salvando Eventos na ROS</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">APS 2</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/02-intro-ros/aps/enunciado/">Enunciado</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Capítulo 3 - Controlando o Robô</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/03-laser-e-robo/">Index</a>
+    </li>
+  
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Atividades</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/03-laser-e-robo/atividades/1-maquina-de-estados/">1 - Máquina de Estados</a>
+    </li>
+  
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">2 - Estrutura Básica de um Nó</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/03-laser-e-robo/atividades/2-estrutura-basica/">2 - Estrutura Básica de um Nó</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/03-laser-e-robo/util/base.py">Download > Nó Básico</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/03-laser-e-robo/util/base_action.py">Download > Nó Base de Ação</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/03-laser-e-robo/util/base_control.py">Download > Nó Cliente da Ação</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/03-laser-e-robo/atividades/3-odometria/">3 - Entendendo a Odometria</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/03-laser-e-robo/atividades/4-laser/">4 - Entendendo o Laser</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/03-laser-e-robo/atividades/5-acao-andar/">5 - Ação de Andar</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/03-laser-e-robo/atividades/6-visualizacao/">6 - Visualização na ROS</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">APS 3</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/03-laser-e-robo/aps/enunciado/">Enunciado</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+    </ul>
+  </li>
+
+      
+    </ul>
+  </li>
+
+            
+              
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Unidade 2</span>
+    <ul>
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Capítulo 4 - Imagens e Matrizes</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/04-visao-p1/">Index</a>
+    </li>
+  
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Atividades</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/04-visao-p1/atividades_cap_4.zip">Download > Atividades</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/04-visao-p1/atividades/1-leitura_e_webcam/">1 - Leitura de Imagem e Webcam</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/04-visao-p1/atividades/2-corte_e_criacao/">2 - Corte e Criação de Imagens</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/04-visao-p1/atividades/3-roi_e_numpy/">3 - ROI e NumPy</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/04-visao-p1/atividades/4-segmentacao_1/">4 - Segmentação de Imagens p1</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/04-visao-p1/atividades/5-segmentacao_2/">5 - Segmentação de Imagens p2</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">APS 4</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/04-visao-p1/aps/enunciado/">Enunciado</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Capítulo 5 - Identificação e Modelo de Câmera</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/05-visao-p2/">Index</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="https://pseudopencv.site/utilities/hsvcolormask/">Ferramenta para Ajuste de Máscaras</a>
+    </li>
+  
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Atividades</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/05-visao-p2/atividades_cap_5.zip">Download > Atividades</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/05-visao-p2/atividades/1-morfologia/">1 - Refinamento de Máscaras de Segmentação</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/05-visao-p2/atividades/2-identificacao/">2 - Identificação de Objetos</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/05-visao-p2/atividades/3-canny-filtros/">3 - Convolução e Filtragem de Imagens</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/05-visao-p2/atividades/4-retas-circulos/">4 - Detecção de Retas e Círculos</a>
+    </li>
+  
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">5 - Exemplo de Resolução de Exercício</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/05-visao-p2/atividades/51-enunciado/">5.1 - Enunciado</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/05-visao-p2/atividades/52-resolucao/">5.2 - Resolução</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/05-visao-p2/atividades/util/q1.py">Download > Q1</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/05-visao-p2/atividades/util/q1_gab.py">Download > Gabarito</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">APS 5</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="https://classroom.github.com/a/LIbjPbWE">APS 5 - Classroom</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/05-visao-p2/aps/enunciado/">Enunciado</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/05-visao-p2/aps/ex3.py">Q3 base</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Capítulo 6 - Visão Robótica & Deep Learning</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/06-visao-p3/">Index</a>
+    </li>
+  
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Atividades</span>
+    <ul>
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">1 - Visão na ROS 2</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/06-visao-p3/atividades/1-image_subscriber/">1 - Visão na ROS 2</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/06-visao-p3/util/image_subscriber.py">Download > Nó Básico de Visão</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/06-visao-p3/atividades/2-id_com_NN/">2 - Detecção com Redes Neurais</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/06-visao-p3/atividades/3-reconhecimento-marcadores/">3 - Marcador AprilTag</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">APS 6</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/06-visao-p3/aps/enunciado/">Enunciado</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+    </ul>
+  </li>
+
+      
+    </ul>
+  </li>
+
+            
+              
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Unidade 3</span>
+    <ul>
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Capítulo 7 - Controle Proporcional</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/07-controle/">Index</a>
+    </li>
+  
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Atividades</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/07-controle/atividades/1-controle-proporcional/">1 - Controle Básico</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/07-controle/atividades/2-segue-linha/">2 - Segue-Linha</a>
+    </li>
+  
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">3 - Controlando a Garra</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/07-controle/atividades/3-garra/">3 - Controlando a Garra</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/07-controle/util/garra.py">Download > Garra</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">APS 7</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/07-controle/aps/enunciado/">Enunciado</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Capítulo 8 - SLAM</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/08-slam/">Index</a>
+    </li>
+  
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Atividades</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/08-slam/atividades/1-goto/">1 - GoTo</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/08-slam/atividades/2-slam/">2 - SLAM</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../modulos/08-slam/util/amcl.py">3 - AMCL Node</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">APS 8</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../modulos/08-slam/aps/enunciado/">Enunciado</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+    </ul>
+  </li>
+
+      
+    </ul>
+  </li>
+
+            
+              
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Projeto</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../projeto/enunciado/">Enunciado</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+            
+              
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Provas</span>
+    <ul>
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">AI</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../ai/enunciado/">Enunciado</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Simulados AI</span>
+    <ul>
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Simulado AI 1</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../simulados/ai_1/imgs.zip">Download > IMGS</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../simulados/ai_1/enunciado/">Enunciado</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Simulado AI 2</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../simulados/ai_2/imgs.zip">Download > IMGS</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../simulados/ai_2/enunciado/">Enunciado</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../simulados/ai_2/q1.py">Gabarito Q1 (OLD)</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Simulado AI 3</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../simulados/ai_3/enunciado/">Enunciado</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../simulados/ai_3/q2.zip">Download > Imagens Q2</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../simulados/ai_3/q1.py">Gabarito Q1</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../simulados/ai_3/q2.py">Gabarito Q2</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Simulados AF</span>
+    <ul>
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Simulado AF 1</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../simulados/af_1/enunciado/">Enunciado</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Simulado AF 2</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../simulados/af_2/enunciado/">Enunciado</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../simulados/af_2/q1.py">Gabarito Q1</a>
+    </li>
+  
+
+      
+        
+  
+    <li>
+      <a href="../../../simulados/af_2/q2.py">Gabarito Q2</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+        
+  <li class="ah-togglable-item">
+    <span class="ah-togglable-handle">Simulado AF 3</span>
+    <ul>
+      
+        
+  
+    <li>
+      <a href="../../../simulados/af_3/enunciado/">Enunciado</a>
+    </li>
+  
+
+      
+    </ul>
+  </li>
+
+      
+    </ul>
+  </li>
+
+      
+    </ul>
+  </li>
+
+            
+          </ul>
+        </div>
+      </nav>
+      <main class="ah-content ah-typeset">
+        
+          <div class="ah-title-box">
+            <ul class="ah-breadcrumbs">
+              
+                
+                <li>Enunciado</li>
+            </ul>
+            
+            
+          </div>
+          
+            <section class="progress-section show">
+<h1 id="robotica-computacional-20262-af">Robótica Computacional 2026.2 - AF</h1>
+<p>Instruções para a avaliação:</p>
+<ul>
+<li><strong>Data e horário:</strong> 30/11, das 10h às 14h.</li>
+<li>A prova tem duração de <strong>4 horas</strong>.</li>
+<li>Inicie a prova no Blackboard para que a ferramenta Smowl seja iniciada.</li>
+<li>O Smowl é obrigatório durante toda a prova.</li>
+<li>Só finalize o Blackboard depois de enviar a prova para o repositório informado, incluindo o hash do último commit na resposta do Blackboard.</li>
+<li>Durante a prova serão registrados a câmera, a tela, as páginas visitadas, os acessos on-line e o teclado.</li>
+<li>Coloque seu <code>nome</code> e <code>e-mail</code> no <code>README.md</code> do seu repositório.</li>
+<li>A prova deverá ser realizada individualmente.</li>
+<li>Não é permitido consultar a internet, com exceção do site da disciplina, do Blackboard e do repositório da avaliação informado no Blackboard.</li>
+<li><strong>Não é permitido usar ferramentas de IA</strong>, como ChatGPT, Copilot, Gemini ou similares, durante a prova.</li>
+<li>Não é permitido usar ferramentas de automação com IA, como Codex, Claude Code ou similares.</li>
+<li>Não é permitido usar ferramentas colaborativas, como Google Docs, Google Slides, Notion ou similares.</li>
+<li>Não é permitido usar ferramentas de comunicação, como Discord, WhatsApp, Telegram ou similares.</li>
+<li>Não é permitido usar editores de código com IA, como Cursor ou Windsurf. É permitido apenas o uso do <strong>VS Code</strong>, com o Copilot desativado.</li>
+<li>Não é permitido acessar redes sociais, fóruns ou plataformas de comunicação.</li>
+<li>Não é permitido fazer <code>push</code> ou <code>pull</code> de repositórios que não sejam o repositório da avaliação informado no Blackboard.</li>
+<li>Faça commits e pushes regularmente durante a avaliação.</li>
+<li>Eventuais avisos importantes serão feitos em sala.</li>
+<li>A responsabilidade pelo funcionamento da infraestrutura, das configurações e do ambiente é de cada estudante.</li>
+<li><strong>SÓ SERÃO ACEITOS REPOSITÓRIOS DE ESTUDANTES QUE ASSINARAM A LISTA DE PRESENÇA.</strong></li>
+</ul>
+<p><strong>BOA PROVA!</strong></p>
+<h2 id="atualizacao-dos-pacotes-ros-2">Atualização dos pacotes ROS 2</h2>
+<p>Execute os comandos abaixo para atualizar os pacotes obrigatórios para a prova:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/colcon_ws/src/my_simulation
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>stash
+git<span class="w"> </span>checkout<span class="w"> </span>main
+git<span class="w"> </span>pull
+cb
+</code></pre></div>
+<h2 id="configuracao-do-pacote-ros-2">Configuração do pacote ROS 2</h2>
+<ul>
+<li><strong>Preparação inicial:</strong> clone o repositório informado no Blackboard dentro da pasta <code>~/colcon_ws/src/</code> do SSD.</li>
+<li><strong>Criação do pacote:</strong> dentro do diretório do seu repositório, crie um pacote chamado <code>avaliacao_af</code>.</li>
+<li>Para utilizar os módulos desenvolvidos no capítulo 3, inclua <code>robcomp_util</code> e <code>robcomp_interfaces</code> como dependências do pacote.</li>
+</ul>
+<hr />
+<h1 id="exercicio-0-organizacao-e-qualidade-05">Exercício 0 - Organização e qualidade (0,5)</h1>
+<p>Este exercício avalia a organização da entrega, a execução dos programas e a qualidade dos vídeos. Vale <strong>0,5 ponto</strong>, atribuído somente se todos os critérios abaixo forem atendidos.</p>
+<h2 id="criterios-de-avaliacao">Critérios de avaliação</h2>
+<ul>
+<li>O pacote <code>avaliacao_af</code> foi criado e configurado corretamente.</li>
+<li>As dependências do pacote estão declaradas corretamente.</li>
+<li>Todos os scripts da prova estão no módulo Python <code>avaliacao_af</code> do pacote <code>avaliacao_af</code>.</li>
+<li>Os nós ROS 2 são executados usando <code>ros2 run</code>.</li>
+<li>Os programas são executados sem alterações manuais durante a demonstração.</li>
+<li>Os vídeos permitem compreender claramente a execução e mostram os terminais solicitados.</li>
+<li>O <code>README.md</code> contém o nome completo, o e-mail e os links solicitados.</li>
+</ul>
+<hr />
+<h1 id="exercicio-1-medidor-de-vaos-25">Exercício 1 - Medidor de Vãos (2,5)</h1>
+<p>Baseando-se no código <code>base_control.py</code> do capítulo 3, crie um arquivo chamado <code>q1.py</code> com uma classe denominada <code>MedidorVaos</code>. A classe deve implementar um nó chamado <code>medidor_vaos_node</code>.</p>
+<p>Nesta questão <strong>não é permitido usar a câmera</strong>. Utilize apenas o laser (<code>/scan</code>) e a odometria (<code>/odom</code>).</p>
+<p>O robô começa parado, ao lado de uma <strong>parede lateral</strong> posicionada à sua <strong>esquerda</strong> e paralela a ele. A parede tem <strong>3 vãos</strong> (buracos) de larguras diferentes. No fim do percurso há uma <strong>parede à frente</strong> do robô.</p>
+<p>O robô deve:</p>
+<ol>
+<li>andar em linha reta, paralelo à parede lateral, usando o laser lateral para perceber quando está ao lado da parede e quando está ao lado de um vão;</li>
+<li>medir, com a odometria, a <strong>largura de cada vão</strong> (distância percorrida entre o fim de um trecho de parede e o início do próximo);</li>
+<li>parar ao detectar a parede à frente, a aproximadamente <strong>0,5 m</strong> dela;</li>
+<li>imprimir no terminal a largura de cada vão e qual é o maior;</li>
+<li>retornar à <strong>pose inicial</strong> (posição e orientação) e parar.</li>
+</ol>
+<p>Exemplo de saída esperada:</p>
+<div class="highlight"><pre><span></span><code>vao 1: 0.62 m
+vao 2: 0.55 m
+vao 3: 0.81 m
+maior vao: vao 3 (0.81 m)
+voltei ao inicio
+</code></pre></div>
+<p>A parede sempre tem 3 vãos, mas a posição e a largura de cada um podem mudar entre execuções do mundo. Não é permitido fixar no código as posições ou larguras dos vãos.</p>
+<div class="admonition dica">
+<p class="admonition-title">Dica</p>
+<p>Uma única leitura do laser é ruidosa. Use a média (ou o mínimo) de alguns feixes em torno da direção lateral para decidir se há parede ao lado do robô.</p>
+</div>
+<h2 id="simulador">Simulador</h2>
+<div class="highlight"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>my_gazebo<span class="w"> </span>medidor_vaos.launch.py
+</code></pre></div>
+<h2 id="requisitos">Requisitos</h2>
+<ol>
+<li>Deve existir um arquivo chamado <code>q1.py</code>.</li>
+<li>A classe deve se chamar <code>MedidorVaos</code> e o nó, <code>medidor_vaos_node</code>.</li>
+<li>A implementação deve seguir a estrutura de máquina de estados do exemplo <code>base_control.py</code>.</li>
+<li>A função <code>control</code> deve ser a única a publicar no tópico <code>/cmd_vel</code> e deve permanecer idêntica à função fornecida no exemplo.</li>
+<li>Não é permitido usar a <strong>câmera</strong>.</li>
+<li>Não é permitido usar <code>sleep</code>, loops infinitos ou loops <code>while</code> para controlar o movimento dentro de estados.</li>
+<li>Não é permitido fixar no código as posições ou larguras dos vãos.</li>
+</ol>
+<h2 id="rubrica">Rúbrica</h2>
+<ol>
+<li><strong>+0,5:</strong> detecta o início e o fim de cada um dos 3 vãos e retorna à pose inicial.</li>
+<li><strong>+1,0:</strong> mede a largura de todos os vãos com erro máximo de <strong>±20%</strong> e indica o maior vão.</li>
+<li><strong>+1,0:</strong> mede a largura de todos os vãos com erro máximo de <strong>±10%</strong> e indica o maior vão.</li>
+</ol>
+<p>Os itens são cumulativos: um item pressupõe o funcionamento dos anteriores.</p>
+<h2 id="video">Vídeo</h2>
+<p>Grave um vídeo contínuo mostrando o terminal do nó, o terminal da simulação e o robô percorrendo toda a parede até a parede à frente, imprimindo as medidas e retornando ao início. Publique o vídeo no YouTube e inclua apenas o link no <code>README.md</code>.</p>
+<hr />
+<h1 id="exercicio-2-derruba-e-leva-40">Exercício 2 - Derruba e Leva (4,0)</h1>
+<p>Baseando-se no código <code>base_control.py</code> do capítulo 3, crie um arquivo chamado <code>q2.py</code> com uma classe denominada <code>DerrubaLeva</code>. A classe deve implementar um nó chamado <code>derruba_leva_node</code>.</p>
+<p>O robô começa no <strong>centro</strong> da arena. Ao redor dele existem <strong>creepers</strong> de três cores (vermelho, verde e azul) e, mais afastadas, <strong>áreas no chão</strong> de outras três cores (magenta, ciano e amarelo).</p>
+<p>O robô conversa com uma <strong>Central</strong>. A Central publica no tópico <code>/comando</code>, usando mensagens do tipo <code>robcomp_interfaces.msg.CentralAFMSG</code>. O nó do aluno responde no tópico <code>/resposta</code>, usando mensagens do tipo <code>robcomp_interfaces.msg.RoboAFMSG</code>.</p>
+<p>A Central envia as cores nos campos <code>cor_creeper</code> e <code>cor_area</code> e avisa o fim da prova com <code>fim = true</code>. O robô responde com um <strong>código</strong> no campo <code>estado</code>, usando as constantes definidas na própria mensagem, e com a cor correspondente, em texto, no campo <code>cor</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Código</th>
+<th>Campo <code>cor</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DERRUBEI</code></td>
+<td>1</td>
+<td>cor do creeper derrubado</td>
+</tr>
+<tr>
+<td><code>CHEGUEI</code></td>
+<td>2</td>
+<td>cor da área em que o robô parou</td>
+</tr>
+<tr>
+<td><code>VOLTEI</code></td>
+<td>3</td>
+<td>vazio</td>
+</tr>
+<tr>
+<td><code>READY</code></td>
+<td>4</td>
+<td>vazio</td>
+</tr>
+</tbody>
+</table>
+<p>Por exemplo, "derrubei o creeper verde" é <code>estado = 1</code> e <code>cor = "verde"</code>. </p>
+<p>Toda mensagem enviada pelo robô deve conter o <strong>nome completo do aluno</strong> no campo <code>aluno</code> e o <strong>horário atual</strong> no campo <code>timestamp</code> (do tipo <code>builtin_interfaces/Time</code>). O horário deve ser atualizado a cada publicação.</p>
+<p>Para verificar as interfaces instaladas, utilize:</p>
+<div class="highlight"><pre><span></span><code>ros2<span class="w"> </span>interface<span class="w"> </span>show<span class="w"> </span>robcomp_interfaces/msg/CentralAFMSG
+ros2<span class="w"> </span>interface<span class="w"> </span>show<span class="w"> </span>robcomp_interfaces/msg/RoboAFMSG
+</code></pre></div>
+<h2 id="sequencia">Sequência</h2>
+<ol>
+<li>Ao iniciar, o robô publica <code>READY</code> uma única vez.</li>
+<li>A Central envia <code>cor_creeper</code> (<code>vermelho</code>, <code>verde</code> ou <code>azul</code>) e <code>cor_area</code> (<code>magenta</code>, <code>ciano</code> ou <code>amarelo</code>), com <code>fim = false</code>.</li>
+<li>O robô procura o creeper da cor <code>cor_creeper</code>, centraliza-o no campo de visão, avança e <strong>derruba o creeper</strong>. Então responde <code>DERRUBEI</code> com <code>cor = cor_creeper</code>.</li>
+<li>O robô procura a <strong>área no chão da cor <code>cor_area</code></strong>, vai até ela e para sobre ela. Então responde <code>CHEGUEI</code> com <code>cor = cor_area</code>.</li>
+<li>O robô retorna ao centro e responde <code>VOLTEI</code>.</li>
+<li>A Central repete os passos 2 a 5 com um <strong>segundo par de cores</strong>, com creeper e área diferentes dos da primeira rodada.</li>
+<li>Por fim, a Central envia <code>fim = true</code> e o nó deve parar o robô e encerrar.</li>
+</ol>
+<p>Exemplo de conversa:</p>
+<div class="highlight"><pre><span></span><code>robo:    estado=READY     (4)
+central: cor_creeper="verde"  cor_area="ciano"    fim=false
+robo:    estado=DERRUBEI  (1)  cor="verde"
+robo:    estado=CHEGUEI   (2)  cor="ciano"
+robo:    estado=VOLTEI    (3)
+central: cor_creeper="azul"   cor_area="amarelo"  fim=false
+robo:    estado=DERRUBEI  (1)  cor="azul"
+robo:    estado=CHEGUEI   (2)  cor="amarelo"
+robo:    estado=VOLTEI    (3)
+central: fim=true
+</code></pre></div>
+<div class="admonition dica">
+<p class="admonition-title">Dica</p>
+<p>Um creeper já derrubado não deve ser escolhido novamente como alvo.</p>
+</div>
+<h2 id="simulador_1">Simulador</h2>
+<div class="highlight"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>my_gazebo<span class="w"> </span>derruba_leva.launch.py
+</code></pre></div>
+<p>Para verificar a comunicação, mantenha dois outros terminais exibindo os tópicos:</p>
+<div class="highlight"><pre><span></span><code>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/comando
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/resposta
+</code></pre></div>
+<h2 id="requisitos_1">Requisitos</h2>
+<ol>
+<li>Deve existir um arquivo chamado <code>q2.py</code>.</li>
+<li>A classe deve se chamar <code>DerrubaLeva</code> e o nó, <code>derruba_leva_node</code>.</li>
+<li>O nó deve assinar <code>/comando</code> com <code>robcomp_interfaces.msg.CentralAFMSG</code> e publicar em <code>/resposta</code> com <code>robcomp_interfaces.msg.RoboAFMSG</code>.</li>
+<li>A implementação deve seguir a estrutura de máquina de estados do exemplo <code>base_control.py</code>.</li>
+<li>A função <code>control</code> deve ser a única a publicar no tópico <code>/cmd_vel</code> e deve permanecer idêntica à função fornecida no exemplo.</li>
+<li>Não é permitido usar <code>sleep</code>, loops infinitos ou loops <code>while</code> para controlar o movimento dentro de estados.</li>
+<li>Cada mensagem da sequência deve ser publicada exatamente uma vez; não é permitido publicar continuamente ou enviar spam.</li>
+<li>Não é permitido fixar no código as posições dos creepers ou das áreas, nem modificar o mundo manualmente.</li>
+</ol>
+<h2 id="rubrica_1">Rúbrica</h2>
+<ol>
+<li><strong>+0,5:</strong> comunica-se com a Central usando os tipos customizados, preenchendo todos os campos apropriados e sem enviar spam.</li>
+<li><strong>+1,0:</strong> centraliza o creeper da cor correta e o derruba.</li>
+<li><strong>+2,0:</strong> vai até a área da cor indicada e para sobre ela (<strong>+1,0</strong> se apenas se aproximar e parar próximo à área, sem entrar na área do quadrado).</li>
+<li><strong>+0,5:</strong> retorna ao centro e completa as duas rodadas, encerrando ao receber <code>fim = true</code>.</li>
+</ol>
+<p>Os itens são cumulativos: um item pressupõe o funcionamento dos anteriores.</p>
+<h2 id="video_1">Vídeo</h2>
+<p>Grave um vídeo contínuo mostrando:</p>
+<ul>
+<li>o terminal do nó do robô;</li>
+<li>o terminal da simulação;</li>
+<li>o <code>echo</code> de <code>/comando</code> e <code>/resposta</code>;</li>
+<li>a janela com a visão do robô e os contornos detectados;</li>
+<li>as duas rodadas completas.</li>
+</ul>
+<p>Publique o vídeo no YouTube e inclua apenas o link no <code>README.md</code>. Entregas parciais são aceitas, sem garantia de nota; explique no <code>README.md</code> e na descrição do vídeo até onde a implementação funciona.</p>
+
+
+</section>
+          
+        
+      </main>
+      <footer class="ah-footer ah-typeset">
+        <div class="ah-footer-nav">
+          
+          
+        </div>
+      </footer>
+    </div>
+    
+      
+    
+  </body>
+</html>
